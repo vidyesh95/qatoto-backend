@@ -105,3 +105,14 @@ overrides:
 allowedDeprecatedVersions:
   "@esbuild-kit/core-utils": "3.3.2"
   "@esbuild-kit/esm-loader": "2.6.5"
+permissions:
+  dotenv:
+    skills: [dotenv, dotenvx]
+skills:
+  dirs:
+    - .agent/skills
+    - .agents/skills
+    - .claude/skills
+    - .cursor/skills
+    - .gemini/skills
+    - .github/skills
