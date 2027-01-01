@@ -1,10 +1,11 @@
 # syntax=docker/dockerfile:1
 
-FROM node:24-bookworm-slim AS base
+FROM node:26-bookworm-slim AS base
 
 ENV PNPM_HOME=/pnpm
 ENV PATH="${PNPM_HOME}:${PATH}"
-RUN corepack enable && corepack prepare pnpm@11.8.0 --activate
+# Node 25+ images no longer bundle Corepack, so pnpm is installed directly.
+RUN npm install -g pnpm@12.31.0
 WORKDIR /app
 
 FROM base AS deps

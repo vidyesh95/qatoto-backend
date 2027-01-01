@@ -35,29 +35,24 @@ const PROTOCOL_RELATIVE_BACKSLASH_PREFIX = `/${String.fromCharCode(92)}`;
  * spelling either way — only the ceiling moves.
  */
 export function createAssetUrlSchema(maximumCharacters: number) {
-  return (
-    z
-      .string()
-      .min(1)
-      .max(maximumCharacters)
-      .refine((url) => url.startsWith("https://") || url.startsWith("/"), {
-        message: "An asset address must be https:// or a site-relative path.",
-      })
-      /*
-       * PROTOCOL-RELATIVE IS REFUSED IN BOTH SPELLINGS. A browser reads `//host` and the backslash
-       * variant as "same scheme, different host", so a leading-slash test alone is not a same-site
-       * test — it is an open redirect wearing one.
-       */
-      .refine(
-        (url) => !url.startsWith("//") && !url.startsWith(PROTOCOL_RELATIVE_BACKSLASH_PREFIX),
-        {
-          message: "An asset address may not be protocol-relative.",
-        },
-      )
-      .refine((url) => !ILLEGAL_URL_CHARACTERS.test(url), {
-        message: "An address may not contain spaces or control characters.",
-      })
-  );
+  return z
+    .string()
+    .min(1)
+    .max(maximumCharacters)
+    .refine((url) => url.startsWith("https://") || url.startsWith("/"), {
+      message: "An asset address must be https:// or a site-relative path.",
+    })
+    /*
+     * PROTOCOL-RELATIVE IS REFUSED IN BOTH SPELLINGS. A browser reads `//host` and the backslash
+     * variant as "same scheme, different host", so a leading-slash test alone is not a same-site
+     * test — it is an open redirect wearing one.
+     */
+    .refine((url) => !url.startsWith("//") && !url.startsWith(PROTOCOL_RELATIVE_BACKSLASH_PREFIX), {
+      message: "An asset address may not be protocol-relative.",
+    })
+    .refine((url) => !ILLEGAL_URL_CHARACTERS.test(url), {
+      message: "An address may not contain spaces or control characters.",
+    });
 }
 
 export const AssetUrlSchema = createAssetUrlSchema(2048);

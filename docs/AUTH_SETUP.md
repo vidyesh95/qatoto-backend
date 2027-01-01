@@ -39,8 +39,8 @@ for its own endpoints.
 
 ## 1. Prerequisites
 
-- **Node ≥ 24** (repo pins `engines.node >= 24.0.0`; uses global `fetch`, `Buffer…base64url`).
-- **pnpm** (`packageManager: pnpm@11.8.0`). `npm run <script>` also works for the scripts.
+- **Node ≥ 26** (repo pins `engines.node >= 26.0.0`; uses global `fetch`, `Buffer…base64url`).
+- **pnpm** (repo pins `engines.pnpm >= 12.31.0`). `npm run <script>` also works for the scripts.
 - A terminal in the repo root (`qatoto-backend/`).
 - A reachable **PostgreSQL** (this repo targets managed Aiven over TLS — see §5a/§12).
 

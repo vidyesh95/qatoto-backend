@@ -55,33 +55,31 @@ export interface ResearchProgramOpportunityView {
 export async function listProgramOpportunities(
   programId: string,
 ): Promise<readonly ResearchProgramOpportunityView[]> {
-  return (
-    db
-      .select({
-        opportunityId: researchProgramProductOpportunity.id,
-        productName: researchProgramProductOpportunity.productName,
-        productDescription: researchProgramProductOpportunity.productDescription,
-        derivedFromBranchId: researchProgramProductOpportunity.derivedFromBranchId,
-        derivedFromBranchTitle: researchProgramBranch.title,
-        estimatedMarketSizeInCents: researchProgramProductOpportunity.estimatedMarketSizeInCents,
-        readinessMinMonths: researchProgramProductOpportunity.readinessMinMonths,
-        readinessMaxMonths: researchProgramProductOpportunity.readinessMaxMonths,
-        createdAt: researchProgramProductOpportunity.createdAt,
-      })
-      .from(researchProgramProductOpportunity)
-      // innerJoin: `derivedFromBranchId` is NOT NULL and `restrict`, so the branch is
-      // guaranteed present. That guarantee is the point of the FK — an opportunity with no
-      // research behind it is an unsourced market projection.
-      .innerJoin(
-        researchProgramBranch,
-        eq(researchProgramBranch.id, researchProgramProductOpportunity.derivedFromBranchId),
-      )
-      .where(eq(researchProgramProductOpportunity.programId, programId))
-      .orderBy(
-        desc(researchProgramProductOpportunity.estimatedMarketSizeInCents),
-        asc(researchProgramProductOpportunity.id),
-      )
-  );
+  return db
+    .select({
+      opportunityId: researchProgramProductOpportunity.id,
+      productName: researchProgramProductOpportunity.productName,
+      productDescription: researchProgramProductOpportunity.productDescription,
+      derivedFromBranchId: researchProgramProductOpportunity.derivedFromBranchId,
+      derivedFromBranchTitle: researchProgramBranch.title,
+      estimatedMarketSizeInCents: researchProgramProductOpportunity.estimatedMarketSizeInCents,
+      readinessMinMonths: researchProgramProductOpportunity.readinessMinMonths,
+      readinessMaxMonths: researchProgramProductOpportunity.readinessMaxMonths,
+      createdAt: researchProgramProductOpportunity.createdAt,
+    })
+    .from(researchProgramProductOpportunity)
+    // innerJoin: `derivedFromBranchId` is NOT NULL and `restrict`, so the branch is
+    // guaranteed present. That guarantee is the point of the FK — an opportunity with no
+    // research behind it is an unsourced market projection.
+    .innerJoin(
+      researchProgramBranch,
+      eq(researchProgramBranch.id, researchProgramProductOpportunity.derivedFromBranchId),
+    )
+    .where(eq(researchProgramProductOpportunity.programId, programId))
+    .orderBy(
+      desc(researchProgramProductOpportunity.estimatedMarketSizeInCents),
+      asc(researchProgramProductOpportunity.id),
+    );
 }
 
 /** Creates one. The branch must belong to the SAME program. */

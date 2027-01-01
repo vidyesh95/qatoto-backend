@@ -589,29 +589,27 @@ export async function listProgramModerationActions(input: {
   readonly programId: string;
   readonly limit: number;
 }): Promise<readonly ModerationActionView[]> {
-  return (
-    db
-      .select({
-        actionId: researchProgramModerationAction.id,
-        actionKind: researchProgramModerationAction.actionKind,
-        paperId: researchProgramModerationAction.paperId,
-        postId: researchProgramModerationAction.postId,
-        reportId: researchProgramModerationAction.reportId,
-        moderatorName: user.name,
-        moderatorRoleSnapshot: researchProgramModerationAction.moderatorRoleSnapshot,
-        reasonNote: researchProgramModerationAction.reasonNote,
-        auditEntryId: researchProgramModerationAction.auditEntryId,
-        createdAt: researchProgramModerationAction.createdAt,
-      })
-      .from(researchProgramModerationAction)
-      // innerJoin: `moderatorUserId` is `restrict`, so the row is guaranteed to be there.
-      // That guarantee is the point of the FK — accountability must not become NULL.
-      .innerJoin(user, eq(user.id, researchProgramModerationAction.moderatorUserId))
-      .where(eq(researchProgramModerationAction.programId, input.programId))
-      .orderBy(
-        desc(researchProgramModerationAction.createdAt),
-        desc(researchProgramModerationAction.id),
-      )
-      .limit(input.limit)
-  );
+  return db
+    .select({
+      actionId: researchProgramModerationAction.id,
+      actionKind: researchProgramModerationAction.actionKind,
+      paperId: researchProgramModerationAction.paperId,
+      postId: researchProgramModerationAction.postId,
+      reportId: researchProgramModerationAction.reportId,
+      moderatorName: user.name,
+      moderatorRoleSnapshot: researchProgramModerationAction.moderatorRoleSnapshot,
+      reasonNote: researchProgramModerationAction.reasonNote,
+      auditEntryId: researchProgramModerationAction.auditEntryId,
+      createdAt: researchProgramModerationAction.createdAt,
+    })
+    .from(researchProgramModerationAction)
+    // innerJoin: `moderatorUserId` is `restrict`, so the row is guaranteed to be there.
+    // That guarantee is the point of the FK — accountability must not become NULL.
+    .innerJoin(user, eq(user.id, researchProgramModerationAction.moderatorUserId))
+    .where(eq(researchProgramModerationAction.programId, input.programId))
+    .orderBy(
+      desc(researchProgramModerationAction.createdAt),
+      desc(researchProgramModerationAction.id),
+    )
+    .limit(input.limit);
 }

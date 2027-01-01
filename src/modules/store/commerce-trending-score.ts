@@ -291,12 +291,14 @@ export function scoreCommerceTrendingCandidate(
   const demandFreshnessPoints =
     input.demandAgeDays === null
       ? 0
-      : (assertNonNegativeIntegerInput(
-          "scoreCommerceTrendingCandidate",
-          "demandAgeDays",
-          input.demandAgeDays,
-        ),
-        pointsForAtMostLadder(DEMAND_FRESHNESS_LADDER, input.demandAgeDays));
+      : (
+          assertNonNegativeIntegerInput(
+            "scoreCommerceTrendingCandidate",
+            "demandAgeDays",
+            input.demandAgeDays,
+          ),
+          pointsForAtMostLadder(DEMAND_FRESHNESS_LADDER, input.demandAgeDays)
+        );
 
   const conversionQualityPoints =
     input.smoothedConversionRateBasisPoints === null

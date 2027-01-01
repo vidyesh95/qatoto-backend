@@ -188,7 +188,7 @@
     "@types/http-errors": "^2.0.5",
     "@types/mdast": "^4.0.4",
     "@types/multer": "^2.3.0",
-    "@types/node": "^25.9.13",
+    "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
     "@types/supertest": "^6.0.3",
     "@types/swagger-ui-express": "^4.1.8",
@@ -205,6 +205,7 @@
     "vitest": "^5.1.2"
   },
   "engines": {
-    "node": ">=24.0.0"
+    "node": ">=26.0.0",
+    "pnpm": ">=12.31.0"
   }
 }

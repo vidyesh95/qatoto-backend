@@ -1052,15 +1052,13 @@ export async function changeProjectStage(
 export async function listProjectStageTransitions(
   projectId: string,
 ): Promise<readonly (typeof projectStageTransition.$inferSelect)[]> {
-  return (
-    db
-      .select()
-      .from(projectStageTransition)
-      .where(eq(projectStageTransition.projectId, projectId))
-      // Never ORDER BY createdAt alone: two rows share a millisecond and replica clocks
-      // skew, so the tiebreak on a unique column is what makes the order total (§4c).
-      .orderBy(projectStageTransition.createdAt, projectStageTransition.id)
-  );
+  return db
+    .select()
+    .from(projectStageTransition)
+    .where(eq(projectStageTransition.projectId, projectId))
+    // Never ORDER BY createdAt alone: two rows share a millisecond and replica clocks
+    // skew, so the tiebreak on a unique column is what makes the order total (§4c).
+    .orderBy(projectStageTransition.createdAt, projectStageTransition.id);
 }
 
 /**

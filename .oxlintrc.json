@@ -38,6 +38,8 @@
       }
     ],
     "typescript/no-explicit-any": "error",
+    "typescript/no-meaningless-void-operator": "off",
+    "typescript/consistent-return": "off",
     "import/no-unassigned-import": [
       "warn",
       {
